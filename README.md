@@ -9,6 +9,8 @@ A lightweight browser app for recording cash-in and cash-out transactions handle
 - Require the last four digits of a reference number for Cash Out. Add an optional note of up to 80 characters.
 - Show transaction totals and guidance for the cash and GCash amounts to exchange.
 - Switch between Record, Activity, and Backup views with the bottom navigation. The tabs change the visible app page instead of scrolling to an anchor.
+- Use lightweight transitions and motion-aware feedback. Animations are reduced when the device requests reduced motion.
+- Use inline Lucide icons for the transaction shortcuts and bottom navigation.
 - Review today’s totals, monthly and yearly totals, and a transaction calendar.
 - Select a calendar day to review, add, or clear that day’s records.
 - Delete individual records.
@@ -34,6 +36,7 @@ There is no frontend framework, package manager manifest, third-party runtime de
 │   └── workflows/
 │       └── pages.yml
 ├── README.md
+├── THIRD_PARTY_NOTICES.md
 ├── index.html
 ├── style.css
 ├── src/
@@ -55,7 +58,8 @@ There is no frontend framework, package manager manifest, third-party runtime de
 ### Important files
 
 - **`index.html`** contains the page sections and loads `src/app.mjs` as a browser module.
-- **`style.css`** contains the app layout, mobile styling, and visual states.
+- **`style.css`** contains the app layout, mobile styling, transitions, and reduced-motion rules.
+- **`THIRD_PARTY_NOTICES.md`** records the source and ISC license for the inline Lucide icons.
 - **`src/app.mjs`** initializes the UI, handles the transaction form, coordinates app state, and calls the feature modules.
 - **`src/features/navigation/page-navigation.mjs`** switches the visible app view and keeps navigation state in sync.
 - **`src/features/transactions/transaction-rules.mjs`** contains currency/date helpers, totals, and transaction validation.

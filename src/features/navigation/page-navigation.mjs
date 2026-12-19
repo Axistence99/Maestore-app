@@ -21,7 +21,7 @@ export function showPage(pageName) {
 
   updateVisiblePage(selectedPage);
   updateActiveNavigation(pageName);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
 function updateVisiblePage(selectedPage) {

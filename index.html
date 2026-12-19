@@ -33,19 +33,27 @@
 
       <nav class="quick-actions" aria-label="Quick actions">
         <button class="quick-action" id="quickIn" type="button">
-          <span class="action-icon cash-in-icon" aria-hidden="true">↓</span>
+          <span class="action-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 17V3M6 11l6 6 6-6M19 21H5" /></svg>
+          </span>
           <span>Cash In</span>
         </button>
         <button class="quick-action" id="quickOut" type="button">
-          <span class="action-icon cash-out-icon" aria-hidden="true">↑</span>
+          <span class="action-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m18 9-6-6-6 6M12 3v14M5 21h14" /></svg>
+          </span>
           <span>Cash Out</span>
         </button>
         <button class="quick-action" type="button" data-page-target="activity">
-          <span class="action-icon activity-icon" aria-hidden="true">▤</span>
+          <span class="action-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 16v5M16 14.639V21M20 10.656V21M22 3l-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15M4 18.463V21M8 14.656V21" /></svg>
+          </span>
           <span>Activity</span>
         </button>
         <button class="quick-action" type="button" data-page-target="backup">
-          <span class="action-icon backup-icon" aria-hidden="true">↗</span>
+          <span class="action-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1" /><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4" /></svg>
+          </span>
           <span>Backup</span>
         </button>
       </nav>
@@ -153,9 +161,18 @@
     </main>
 
     <nav class="bottom-nav" aria-label="Main navigation">
-      <button class="bottom-link active" id="tabRecord" type="button" data-page-target="record" aria-controls="recordPage" aria-current="page"><span aria-hidden="true">＋</span><span>Record</span></button>
-      <button class="bottom-link" id="tabActivity" type="button" data-page-target="activity" aria-controls="activityPage"><span aria-hidden="true">▤</span><span>Activity</span></button>
-      <button class="bottom-link" id="tabBackup" type="button" data-page-target="backup" aria-controls="backupPage"><span aria-hidden="true">↗</span><span>Backup</span></button>
+      <button class="bottom-link active" id="tabRecord" type="button" data-page-target="record" aria-controls="recordPage" aria-current="page">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4M2 6h4M2 10h4M2 14h4M2 18h4M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /></svg>
+        <span>Record</span>
+      </button>
+      <button class="bottom-link" id="tabActivity" type="button" data-page-target="activity" aria-controls="activityPage">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16v5M16 14.639V21M20 10.656V21M22 3l-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15M4 18.463V21M8 14.656V21" /></svg>
+        <span>Activity</span>
+      </button>
+      <button class="bottom-link" id="tabBackup" type="button" data-page-target="backup" aria-controls="backupPage">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1" /><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4" /></svg>
+        <span>Backup</span>
+      </button>
     </nav>
   </div>
   <script type="module" src="./src/app.mjs"></script>

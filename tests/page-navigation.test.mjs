@@ -101,7 +101,7 @@ test('navigation tabs show the selected page instead of leaving every section vi
     assert.equal(activityQuickAction.classList.contains('active'), true);
     assert.equal(activityTab.attributes.get('aria-current'), 'page');
     assert.equal(recordTab.attributes.has('aria-current'), false);
-    assert.deepEqual(scrollCalls, [{ top: 0, behavior: 'smooth' }]);
+    assert.deepEqual(scrollCalls, [{ top: 0, behavior: 'auto' }]);
   } finally {
     globalThis.document = originalDocument;
     globalThis.window = originalWindow;
