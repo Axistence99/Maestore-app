@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GCash Cash In / Cash Out</title>
+<meta name="claude:search" content="A GCash agent calculator for cash in and cash out. Pick the transaction type, enter the amount and a service charge that must be a multiple of 5, see the total and save it to a running log. A monthly calendar shows charges earned each day; tap a day to see or add its transactions. Blue GCash-style look.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1><span class="dot">G</span> Cash In / Cash Out</h1>
+
+  <div class="card">
+    <div class="seg" id="seg">
+      <button id="bIn" class="on" type="button">Cash In</button>
+      <button id="bOut" type="button">Cash Out</button>
+    </div>
+
+    <label for="amt">Amount</label>
+    <div class="field"><span>₱</span><input id="amt" type="number" inputmode="numeric" min="0" step="1" placeholder="0"></div>
+
+    <label for="chg">Charge (divisible by 5)</label>
+    <div class="field"><span>₱</span><input id="chg" type="number" inputmode="numeric" min="0" step="5" placeholder="0"></div>
+    <div class="chips" id="chips"></div>
+    <div id="refBox" hidden>
+      <label for="ref">Reference no. (last 4 digits, required for Cash Out)</label>
+      <div class="field"><input id="ref" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 0123" maxlength="4" style="font-size:18px"></div>
+      <label for="note">Note (optional)</label>
+      <div class="field"><input id="note" type="text" autocomplete="off" maxlength="80" placeholder="e.g. customer name" style="font-size:16px;font-weight:600"></div>
+    </div>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div class="card">
+    <div class="sum">
+      <div class="row"><span>Amount</span><b id="sAmt">₱0.00</b></div>
+      <div class="row"><span>Charge</span><b id="sChg">₱0.00</b></div>
+      <div class="row tot" id="totRow"><span id="sLbl">Customer gives you (cash)</span><b id="sTot">₱0.00</b></div>
+    </div>
+    <div class="hint" id="hint"></div>
+    <button class="btn" id="save" type="button" disabled>Save transaction</button>
+  </div>
+
+  <div class="card">
+    <div class="hint" style="margin:0 0 8px"><b>Today</b></div>
+    <div class="stats">
+      <div><small>Cash In</small><b id="dIn">₱0</b></div>
+      <div><small>Cash Out</small><b id="dOut">₱0</b></div>
+      <div><small>Charges earned</small><b id="dChg">₱0</b></div>
+    </div>
+    <div class="hint" style="margin:14px 0 8px"><b id="mLbl">This month</b></div>
+    <div class="stats">
+      <div><small>Cash In</small><b id="tIn">₱0</b></div>
+      <div><small>Cash Out</small><b id="tOut">₱0</b></div>
+      <div><small>Charges earned</small><b id="tChg">₱0</b></div>
+    </div>
+    <div class="hint" style="margin:14px 0 8px"><b id="yLbl">This year</b></div>
+    <div class="stats">
+      <div><small>Cash In</small><b id="yIn">₱0</b></div>
+      <div><small>Cash Out</small><b id="yOut">₱0</b></div>
+      <div><small>Charges earned</small><b id="yChg">₱0</b></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="cal-h">
+      <button id="prev" type="button" aria-label="Previous month">‹</button>
+      <b id="calTitle"></b>
+      <button id="next" type="button" aria-label="Next month">›</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="mrow"><span class="mstat" id="mStat"></span><button class="link" style="color:var(--brand)" id="today" type="button">Today</button></div>
+  </div>
+
+  <div class="card hist">
+    <h2><span id="dayTitle">Transactions</span><button class="link" id="clear" type="button">Clear this day</button></h2>
+    <div class="dstat" id="dayStat"></div>
+    <div id="list"></div>
+  </div>
+
+  <div class="card">
+    <h2 style="font-size:15px;margin:0 0 6px">Backup &amp; restore</h2>
+    <div class="hint" style="margin:0 0 8px">Create a backup to copy all your records as text and keep it in Notes. To restore, paste the text in the box and tap Restore. Restoring adds missing records and never deletes what you already have.</div>
+    <textarea id="bk" rows="5" spellcheck="false" placeholder="Your backup text appears here. Paste a backup here to restore."></textarea>
+    <div class="btns">
+      <button id="mk" type="button">Create &amp; copy backup</button>
+      <button id="rs" type="button">Restore from text</button>
+    </div>
+    <div class="hint" id="bkMsg"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
