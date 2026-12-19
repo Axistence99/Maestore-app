@@ -8,6 +8,7 @@ A lightweight browser app for recording cash-in and cash-out transactions handle
 - Use suggested charge buttons. Charges must be divisible by ₱5.
 - Require the last four digits of a reference number for Cash Out. Add an optional note of up to 80 characters.
 - Show transaction totals and guidance for the cash and GCash amounts to exchange.
+- Switch between Record, Activity, and Backup views with the bottom navigation. The tabs change the visible app page instead of scrolling to an anchor.
 - Review today’s totals, monthly and yearly totals, and a transaction calendar.
 - Select a calendar day to review, add, or clear that day’s records.
 - Delete individual records.
@@ -38,6 +39,8 @@ There is no frontend framework, package manager manifest, third-party runtime de
 ├── src/
 │   ├── app.mjs
 │   └── features/
+│       ├── navigation/
+│       │   └── page-navigation.mjs
 │       └── transactions/
 │           ├── backup-controls.mjs
 │           ├── calendar-view.mjs
@@ -45,6 +48,7 @@ There is no frontend framework, package manager manifest, third-party runtime de
 │           ├── transaction-rules.mjs
 │           └── transaction-storage.mjs
 └── tests/
+    ├── page-navigation.test.mjs
     └── transactions.test.mjs
 ```
 
@@ -53,12 +57,14 @@ There is no frontend framework, package manager manifest, third-party runtime de
 - **`index.html`** contains the page sections and loads `src/app.mjs` as a browser module.
 - **`style.css`** contains the app layout, mobile styling, and visual states.
 - **`src/app.mjs`** initializes the UI, handles the transaction form, coordinates app state, and calls the feature modules.
+- **`src/features/navigation/page-navigation.mjs`** switches the visible app view and keeps navigation state in sync.
 - **`src/features/transactions/transaction-rules.mjs`** contains currency/date helpers, totals, and transaction validation.
 - **`src/features/transactions/transaction-storage.mjs`** reads and writes browser storage and creates or merges text backups.
 - **`src/features/transactions/calendar-view.mjs`** renders the calendar and month/year totals.
 - **`src/features/transactions/history-view.mjs`** renders the selected day’s transactions and totals.
 - **`src/features/transactions/backup-controls.mjs`** connects the backup and restore controls to storage functions.
 - **`tests/transactions.test.mjs`** tests transaction validation, date totals, and storage/backup behavior.
+- **`tests/page-navigation.test.mjs`** tests that switching tabs hides the inactive view and marks the active navigation item.
 - **`.github/workflows/pages.yml`** uploads the static site and deploys it to GitHub Pages. It does not compile or bundle the app.
 
 ## Requirements and setup
@@ -82,7 +88,7 @@ Then open <http://localhost:8000> in a browser. Stop the server with `Ctrl+C`.
 From the repository root:
 
 ```sh
-node --test tests/transactions.test.mjs
+node --test tests/*.test.mjs
 ```
 
 ### Build
