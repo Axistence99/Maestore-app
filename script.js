@@ -12,11 +12,18 @@
     b.onclick=function(){$('chg').value=v;update()};$('chips').appendChild(b);
   });
 
-  function setMode(m){
-    mode=m;$('bIn').className=m==='in'?'on':'';$('bOut').className=m==='out'?'on':'';update();
+  function setMode(transactionType){
+    mode=transactionType;
+    $('bIn').className=transactionType==='in'?'on':'';
+    $('bOut').className=transactionType==='out'?'on':'';
+    $('bIn').setAttribute('aria-pressed',String(transactionType==='in'));
+    $('bOut').setAttribute('aria-pressed',String(transactionType==='out'));
+    update();
   }
   $('bIn').onclick=function(){setMode('in')};
   $('bOut').onclick=function(){setMode('out')};
+  $('quickIn').onclick=function(){setMode('in')};
+  $('quickOut').onclick=function(){setMode('out')};
   $('amt').oninput=update;$('chg').oninput=update;$('ref').oninput=update;
 
   function read(){
@@ -37,18 +44,22 @@
     return {ok:true,msg:''};
   }
   function update(){
-    var r=read(), v=valid(r), tot=r.a+r.c;
+    var transaction=read();
+    var validation=valid(transaction);
+    var total=transaction.a+transaction.c;
+
     $('refBox').hidden=mode!=='out';
-    $('err').textContent=v.msg;
-    $('sAmt').textContent=peso(r.a);$('sChg').textContent=peso(r.c);$('sTot').textContent=peso(tot);
+    $('err').textContent=validation.msg;
+    $('sAmt').textContent=peso(transaction.a);
+    $('sChg').textContent=peso(transaction.c);
+
     if(mode==='in'){
-      $('totRow').style.display='none';
-      $('hint').textContent='Send '+pesoS(r.a)+' to the customer’s GCash and collect '+pesoS(tot)+' in cash.';
+      $('hint').textContent='Send '+pesoS(transaction.a)+' to the customer’s GCash and collect '+pesoS(total)+' in cash.';
     }else{
-      $('totRow').style.display='none';
-      $('hint').textContent='Receive '+pesoS(tot)+' in GCash and hand over '+pesoS(r.a)+' in cash.';
+      $('hint').textContent='Receive '+pesoS(total)+' in GCash and hand over '+pesoS(transaction.a)+' in cash.';
     }
-    $('save').disabled=!v.ok;
+
+    $('save').disabled=!validation.ok;
   }
 
   $('save').onclick=function(){
