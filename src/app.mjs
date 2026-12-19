@@ -2,6 +2,10 @@ import { setupBackupControls } from './features/transactions/backup-controls.mjs
 import { renderCalendar } from './features/transactions/calendar-view.mjs';
 import { renderHistory } from './features/transactions/history-view.mjs';
 import {
+  initializePageNavigation,
+  showPage,
+} from './features/navigation/page-navigation.mjs';
+import {
   dateFromKey,
   formatCompactPeso,
   formatPeso,
@@ -28,6 +32,7 @@ const appState = {
 initializeApp();
 
 function initializeApp() {
+  initializePageNavigation();
   createChargeButtons();
   attachTransactionFormEvents();
   attachCalendarEvents();
@@ -65,9 +70,11 @@ function attachTransactionFormEvents() {
   });
   document.getElementById('quickIn').addEventListener('click', () => {
     setTransactionType('in');
+    showPage('record');
   });
   document.getElementById('quickOut').addEventListener('click', () => {
     setTransactionType('out');
+    showPage('record');
   });
 
   ['amt', 'chg', 'ref'].forEach((fieldId) => {

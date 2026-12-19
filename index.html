@@ -19,7 +19,7 @@
           </svg>
           <span>GCash <small>TRANSACTION LOG</small></span>
         </a>
-        <a class="profile-link" href="#backup" aria-label="Go to backup and restore">•••</a>
+        <button class="profile-link" id="profileBackup" type="button" aria-label="Open backup and restore">•••</button>
       </div>
 
       <section class="today-panel" aria-labelledby="today-heading">
@@ -32,27 +32,28 @@
       </section>
 
       <nav class="quick-actions" aria-label="Quick actions">
-        <a class="quick-action" href="#record" id="quickIn">
+        <button class="quick-action" id="quickIn" type="button">
           <span class="action-icon cash-in-icon" aria-hidden="true">↓</span>
           <span>Cash In</span>
-        </a>
-        <a class="quick-action" href="#record" id="quickOut">
+        </button>
+        <button class="quick-action" id="quickOut" type="button">
           <span class="action-icon cash-out-icon" aria-hidden="true">↑</span>
           <span>Cash Out</span>
-        </a>
-        <a class="quick-action" href="#activity">
+        </button>
+        <button class="quick-action" type="button" data-page-target="activity">
           <span class="action-icon activity-icon" aria-hidden="true">▤</span>
           <span>Activity</span>
-        </a>
-        <a class="quick-action" href="#backup">
+        </button>
+        <button class="quick-action" type="button" data-page-target="backup">
           <span class="action-icon backup-icon" aria-hidden="true">↗</span>
           <span>Backup</span>
-        </a>
+        </button>
       </nav>
     </header>
 
     <main class="main-content">
-      <section class="section-heading" id="record-heading">
+      <section class="app-page active" id="recordPage" data-page-panel="record" aria-labelledby="tabRecord">
+        <section class="section-heading" id="record-heading">
         <div>
           <p class="eyebrow">NEW ENTRY</p>
           <h1>Record a transaction</h1>
@@ -91,8 +92,10 @@
         </div>
         <button class="btn" id="save" type="button" disabled>Save transaction</button>
       </section>
+      </section>
 
-      <section class="card reports-card" aria-labelledby="reports-heading">
+      <section class="app-page" id="activityPage" data-page-panel="activity" aria-labelledby="tabActivity" hidden>
+        <section class="card reports-card" aria-labelledby="reports-heading">
         <div class="section-title-row">
           <div><p class="eyebrow">YOUR TOTALS</p><h2 id="reports-heading">Transaction summary</h2></div>
         </div>
@@ -108,9 +111,9 @@
           <div><small>Cash Out</small><b id="yOut">₱0</b></div>
           <div><small>Charges</small><b id="yChg">₱0</b></div>
         </div>
-      </section>
+        </section>
 
-      <section class="card calendar-card" aria-labelledby="calendar-heading">
+        <section class="card calendar-card" aria-labelledby="calendar-heading">
         <div class="section-title-row">
           <div><p class="eyebrow">BROWSE BY DATE</p><h2 id="calendar-heading">Transaction calendar</h2></div>
           <button class="link today-link" id="today" type="button">Today</button>
@@ -132,8 +135,10 @@
         <div class="dstat" id="dayStat"></div>
         <div id="list"></div>
       </section>
+      </section>
 
-      <section class="card backup-card" id="backup" aria-labelledby="backup-heading">
+      <section class="app-page" id="backupPage" data-page-panel="backup" aria-labelledby="tabBackup" hidden>
+        <section class="card backup-card" id="backup" aria-labelledby="backup-heading">
         <p class="eyebrow">KEEP A COPY</p>
         <h2 id="backup-heading">Backup &amp; restore</h2>
         <p class="hint">Your records stay in this browser. Make a backup before clearing browser data or changing devices. Restoring adds missing records without deleting existing ones.</p>
@@ -143,13 +148,14 @@
           <button id="rs" type="button">Restore records</button>
         </div>
         <div class="hint" id="bkMsg" role="status" aria-live="polite"></div>
+        </section>
       </section>
     </main>
 
     <nav class="bottom-nav" aria-label="Main navigation">
-      <a class="bottom-link active" href="#record"><span aria-hidden="true">＋</span>Record</a>
-      <a class="bottom-link" href="#activity"><span aria-hidden="true">▤</span>Activity</a>
-      <a class="bottom-link" href="#backup"><span aria-hidden="true">↗</span>Backup</a>
+      <button class="bottom-link active" id="tabRecord" type="button" data-page-target="record" aria-controls="recordPage" aria-current="page"><span aria-hidden="true">＋</span><span>Record</span></button>
+      <button class="bottom-link" id="tabActivity" type="button" data-page-target="activity" aria-controls="activityPage"><span aria-hidden="true">▤</span><span>Activity</span></button>
+      <button class="bottom-link" id="tabBackup" type="button" data-page-target="backup" aria-controls="backupPage"><span aria-hidden="true">↗</span><span>Backup</span></button>
     </nav>
   </div>
   <script type="module" src="./src/app.mjs"></script>
