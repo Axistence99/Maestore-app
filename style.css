@@ -1,15 +1,21 @@
 :root {
   color-scheme: light;
-  --brand: #0866e9;
-  --brand-deep: #064fc2;
-  --brand-pale: #eaf2ff;
-  --ink: #17243a;
-  --muted: #758198;
-  --surface: #ffffff;
-  --page: #f3f6fb;
-  --line: #e4e9f1;
-  --success: #15935b;
-  --danger: #d64545;
+  --brand: #6256c8;
+  --brand-deep: #4c429f;
+  --brand-pale: #efedff;
+  --ink: #25283a;
+  --muted: #77798b;
+  --surface: #fffefa;
+  --page: #f5f2ed;
+  --line: #e7e2db;
+  --success: #17866f;
+  --danger: #bd5261;
+  --teal: #178a81;
+  --teal-pale: #e5f4ef;
+  --coral: #c66b55;
+  --coral-pale: #fff0e8;
+  --gold: #a87924;
+  --gold-pale: #fbf2dc;
   font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -49,7 +55,7 @@ button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #91b9ff;
+  outline: 3px solid #b8b0ed;
   outline-offset: 2px;
 }
 
@@ -59,7 +65,7 @@ textarea:focus-visible {
   margin: 0 auto;
   padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
   background: var(--page);
-  box-shadow: 0 0 40px rgb(24 48 85 / 7%);
+  box-shadow: 0 0 40px rgb(39 38 54 / 8%);
 }
 
 .hero {
@@ -67,7 +73,9 @@ textarea:focus-visible {
   overflow: hidden;
   padding: calc(18px + env(safe-area-inset-top, 0px)) 22px 24px;
   color: #fff;
-  background: linear-gradient(150deg, #087cff 0%, #0866e9 55%, #064fc2 100%);
+  background:
+    radial-gradient(circle at 88% 10%, rgb(80 172 155 / 34%), transparent 33%),
+    linear-gradient(145deg, #202941 0%, #343351 58%, #28665f 100%);
 }
 
 .hero::after {
@@ -229,7 +237,7 @@ textarea:focus-visible {
   padding: 16px 6px 14px;
   border-radius: 16px;
   background: var(--surface);
-  box-shadow: 0 8px 22px rgb(21 44 82 / 12%);
+  box-shadow: 0 8px 22px rgb(49 43 67 / 13%);
 }
 
 .quick-action {
@@ -240,7 +248,7 @@ textarea:focus-visible {
   padding: 0;
   border: 0;
   background: transparent;
-  color: #59677d;
+  color: var(--muted);
   cursor: pointer;
   font-size: 10px;
   font-weight: 600;
@@ -257,6 +265,26 @@ textarea:focus-visible {
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
+.quick-action:nth-child(1) .action-icon {
+  background: var(--teal-pale);
+  color: var(--teal);
+}
+
+.quick-action:nth-child(2) .action-icon {
+  background: var(--coral-pale);
+  color: var(--coral);
+}
+
+.quick-action:nth-child(3) .action-icon {
+  background: var(--brand-pale);
+  color: var(--brand);
+}
+
+.quick-action:nth-child(4) .action-icon {
+  background: var(--gold-pale);
+  color: var(--gold);
+}
+
 .action-icon svg,
 .nav-icon {
   display: block;
@@ -271,7 +299,7 @@ textarea:focus-visible {
 
 .quick-action:hover .action-icon {
   transform: translateY(-2px);
-  box-shadow: 0 5px 12px rgb(8 102 233 / 14%);
+  box-shadow: 0 5px 12px rgb(98 86 200 / 18%);
 }
 
 .quick-action:active .action-icon {
@@ -331,10 +359,10 @@ h2 {
 .secure-badge {
   flex: 0 0 auto;
   padding: 6px 9px;
-  border: 1px solid #dce8fb;
+  border: 1px solid #e4def8;
   border-radius: 999px;
-  background: #f5f8ff;
-  color: #50709f;
+  background: #f5f2ff;
+  color: var(--brand-deep);
   font-size: 10px;
   font-weight: 650;
 }
@@ -342,14 +370,26 @@ h2 {
 .card {
   margin-bottom: 14px;
   padding: 17px;
-  border: 1px solid #edf0f5;
+  border: 1px solid #ece7df;
   border-radius: 17px;
   background: var(--surface);
-  box-shadow: 0 3px 12px rgb(29 49 79 / 4%);
+  box-shadow: 0 5px 18px rgb(50 43 63 / 5%);
 }
 
 .form-card {
   padding: 17px;
+}
+
+.reports-card {
+  background: linear-gradient(145deg, #fffefa 0%, #f4f0fa 100%);
+}
+
+.calendar-card {
+  background: linear-gradient(145deg, #fffefa 0%, #eef6f1 100%);
+}
+
+.backup-card {
+  background: linear-gradient(145deg, #fffefa 0%, #fbf3e3 100%);
 }
 
 .seg {
@@ -358,7 +398,7 @@ h2 {
   gap: 4px;
   padding: 4px;
   border-radius: 13px;
-  background: #f0f4fa;
+  background: #f1eef7;
 }
 
 .seg button {
@@ -366,7 +406,7 @@ h2 {
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: #66738a;
+  color: var(--muted);
   cursor: pointer;
   font-size: 14px;
   font-weight: 700;
@@ -374,14 +414,14 @@ h2 {
 
 .seg button.on {
   background: var(--brand);
-  box-shadow: 0 3px 8px rgb(8 102 233 / 20%);
+  box-shadow: 0 4px 9px rgb(98 86 200 / 22%);
   color: #fff;
 }
 
 label {
   display: block;
   margin: 16px 0 7px;
-  color: #45536a;
+  color: #514e60;
   font-size: 12px;
   font-weight: 700;
 }
@@ -391,19 +431,19 @@ label {
   min-height: 52px;
   align-items: center;
   padding: 0 13px;
-  border: 1px solid #dfe5ee;
+  border: 1px solid #e6e1d9;
   border-radius: 12px;
-  background: #fbfcfe;
+  background: #fffefa;
 }
 
 .field:focus-within {
   border-color: var(--brand);
-  box-shadow: 0 0 0 3px rgb(8 102 233 / 9%);
+  box-shadow: 0 0 0 3px rgb(98 86 200 / 12%);
 }
 
 .field > span {
   margin-right: 8px;
-  color: #758198;
+  color: var(--muted);
   font-size: 17px;
   font-weight: 700;
 }
@@ -435,7 +475,7 @@ label {
 
 .charge-label-row > span,
 .optional {
-  color: #9aa4b3;
+  color: #898496;
   font-size: 10px;
   font-weight: 600;
 }
@@ -450,9 +490,9 @@ label {
 .chips button {
   min-width: 42px;
   padding: 6px 10px;
-  border: 1px solid #dbe8fb;
+  border: 1px solid #e3def8;
   border-radius: 999px;
-  background: #f6f9ff;
+  background: #f8f6ff;
   color: var(--brand);
   cursor: pointer;
   font-size: 11px;
@@ -460,7 +500,7 @@ label {
 }
 
 .chips button:hover {
-  background: #eaf2ff;
+  background: #efedff;
 }
 
 #refBox[hidden] {
@@ -493,14 +533,14 @@ label {
   margin-top: 9px;
   padding: 12px;
   border-radius: 12px;
-  background: #f6f8fc;
+  background: linear-gradient(135deg, #f6f3ee, #f4f1fb);
 }
 
 .summary-line {
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  color: #6c788b;
+  color: var(--muted);
   font-size: 12px;
 }
 
@@ -527,7 +567,7 @@ label {
   border: 0;
   border-radius: 12px;
   background: var(--brand);
-  box-shadow: 0 5px 12px rgb(8 102 233 / 19%);
+  box-shadow: 0 6px 14px rgb(98 86 200 / 24%);
   color: #fff;
   cursor: pointer;
   font-size: 14px;
@@ -555,7 +595,7 @@ label {
 
 .period-title {
   margin: 0 0 9px;
-  color: #66738a;
+  color: var(--muted);
   font-size: 11px;
   font-weight: 700;
 }
@@ -575,7 +615,19 @@ label {
   min-width: 0;
   padding: 11px 3px;
   border-radius: 11px;
-  background: #f4f7fc;
+  background: #f6f3ed;
+}
+
+.stats div:nth-child(1) {
+  background: var(--teal-pale);
+}
+
+.stats div:nth-child(2) {
+  background: var(--coral-pale);
+}
+
+.stats div:nth-child(3) {
+  background: var(--gold-pale);
 }
 
 .stats small {
@@ -616,9 +668,9 @@ label {
 .cal-h button {
   width: 34px;
   height: 34px;
-  border: 1px solid #e8edf4;
+  border: 1px solid #ebe5dc;
   border-radius: 10px;
-  background: #f7f9fc;
+  background: #faf8f3;
   color: var(--brand);
   cursor: pointer;
   font-size: 19px;
@@ -633,7 +685,7 @@ label {
 
 .wd {
   padding-bottom: 4px;
-  color: #9aa4b3;
+  color: #878391;
   font-size: 9px;
   font-weight: 700;
   text-align: center;
@@ -647,8 +699,8 @@ label {
   padding: 5px 1px;
   border: 1px solid transparent;
   border-radius: 9px;
-  background: #f7f9fc;
-  color: #4d5a70;
+  background: #faf8f3;
+  color: #4d4c60;
   cursor: pointer;
   font-family: inherit;
   font-size: 11px;
@@ -751,7 +803,7 @@ label {
   border: 0;
   border-radius: 9px;
   background: transparent;
-  color: #8290a4;
+  color: #858293;
   cursor: pointer;
   font-size: 19px;
 }
@@ -775,9 +827,9 @@ label {
   width: 100%;
   min-height: 100px;
   padding: 10px;
-  border: 1px solid #dfe5ee;
+  border: 1px solid #e6e1d9;
   border-radius: 11px;
-  background: #fbfcfe;
+  background: #fffefa;
   color: var(--ink);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 10px;
@@ -794,10 +846,10 @@ label {
 .btns button {
   min-height: 40px;
   padding: 8px;
-  border: 1px solid #dce8fb;
+  border: 1px solid #e9debd;
   border-radius: 10px;
-  background: #f5f8ff;
-  color: var(--brand);
+  background: #fbf2dc;
+  color: var(--gold);
   cursor: pointer;
   font-size: 11px;
   font-weight: 750;
@@ -814,7 +866,7 @@ label {
   grid-template-columns: repeat(3, 1fr);
   margin: 0 auto;
   padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px));
-  border-top: 1px solid #e9edf3;
+  border-top: 1px solid #e9e3dc;
   background: rgb(255 255 255 / 96%);
   backdrop-filter: blur(16px);
 }
@@ -826,7 +878,7 @@ label {
   padding: 0;
   border: 0;
   background: transparent;
-  color: #8792a3;
+  color: #858293;
   cursor: pointer;
   font-size: 9px;
   font-weight: 650;
